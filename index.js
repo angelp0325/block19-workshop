@@ -4,6 +4,10 @@ let evens = [];
 
 const app = document.querySelector("#app");
 
+function getRandomNumber(min = 1, max = 100) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 function render() {
   app.innerHTML = "";
 
@@ -67,7 +71,23 @@ function NumberForm() {
     render();
   });
 
-  container.append(label, input, addButton, sortOneButton, sortAllButton);
+  const randomButton = document.createElement("button");
+  randomButton.textContent = "Add Random Number";
+  randomButton.addEventListener("click", () => {
+    const num = getRandomNumber();
+    bank.push(num);
+    render();
+  });
+
+  container.append(
+    label,
+    input,
+    addButton,
+    sortOneButton,
+    sortAllButton,
+    randomButton
+  );
+
   return container;
 }
 
